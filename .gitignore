@@ -40,3 +40,4 @@ verify_*.py
 __pycache__/
 *.pyc
 .DS_Store
+PUSH手順.md
