@@ -1,0 +1,34 @@
+{
+ "active": "_template",
+ "disasters": [
+  {
+   "slug": "_template",
+   "name": "（災害名）",
+   "onset": "YYYY-MM-DD HH:MM JST",
+   "epicenter": "（震源）",
+   "magnitude": "（規模）",
+   "max_shindo": "（最大震度）",
+   "pref": "（都道府県）",
+   "dispatch_origin": "（派遣元のチーム名）",
+   "status": "対応中",
+   "report_no": 0,
+   "updated": "",
+   "note": "",
+   "refresh_minutes": 30
+  }
+ ],
+ "refresh_minutes": 30,
+ "refresh_options": [
+  30,
+  60,
+  120,
+  180,
+  360,
+  720,
+  1440
+ ],
+ "last_round_at": "2026-07-30 10:27 JST",
+ "next_wake_at": "2026-07-30 10:57 JST",
+ "auto_refresh": true,
+ "openweather_api_key": ""
+}

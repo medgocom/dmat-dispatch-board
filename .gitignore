@@ -1,0 +1,42 @@
+# ═══ 絶対にコミットしないもの ═══════════════════════════════════
+# APIキー。registry.json はテンプレート（鍵は空文字）だけを追跡する。
+# 自分の鍵を入れたら、以下で追跡対象から外すこと:
+#   git update-index --skip-worktree registry.json
+*.key
+.env
+secrets.json
+
+# EMIS由来の施設個別情報（医療機関名・住所・電話・被害状況）。
+# 関係機関限りの取扱いなので、public/private を問わずリポジトリに置かない。
+disasters/*/emis_parsed.json
+disasters/*/emis_full.json
+disasters/*/emis_raw.txt
+!disasters/_template/emis_parsed.json
+
+# 実災害のデータ。_template 以外は追跡しない。
+disasters/*/
+!disasters/_template/
+
+# 現地で入力する個人情報（避難所アセスメント・連絡リスト）の書き出し
+*state*.json
+*連絡*.csv
+*.vcf
+
+# ═══ 生成物 ═══════════════════════════════════════════════════
+out/
+deliver/
+*.html
+*.pdf
+*.docx
+*.xlsx
+shot_*.png
+crop_*.png
+*page-*.jpg
+
+# 作業用
+_patch_*.py
+_*_js.js
+verify_*.py
+__pycache__/
+*.pyc
+.DS_Store

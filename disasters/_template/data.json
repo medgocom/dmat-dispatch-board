@@ -1,0 +1,463 @@
+{
+ "meta": {
+  "disaster_name": "（災害名）",
+  "affected_pref": "（都道府県）",
+  "dispatch_origin": "（派遣元）",
+  "report_no": 0,
+  "collected_at": "",
+  "onset_at": "",
+  "template_version": "v1.0",
+  "collected_at_iso": "",
+  "refresh_minutes": 30,
+  "new_since_hours": 8
+ },
+ "overview": {
+  "magnitude": "",
+  "depth": "",
+  "max_shindo": "",
+  "tsunami": "",
+  "aftershock": {
+   "text": "",
+   "src": "",
+   "new": false
+  },
+  "fault": "",
+  "stats": [
+   {
+    "label": "",
+    "value": "",
+    "unit": "",
+    "level": "",
+    "new": false,
+    "note": "",
+    "src": ""
+   }
+  ],
+  "mass_casualty": [
+   {
+    "site": "",
+    "detail": "",
+    "status": "",
+    "src": ""
+   }
+  ],
+  "note_gov": {
+   "text": "",
+   "src": ""
+  },
+  "lifeline_note": {
+   "text": "",
+   "src": "",
+   "new": false
+  }
+ },
+ "weather": {
+  "headline": "",
+  "items": [
+   {
+    "k": "",
+    "v": "",
+    "level": "",
+    "src": ""
+   }
+  ],
+  "medical_implication": [
+   ""
+  ],
+  "openweather": {
+   "enabled": false,
+   "endpoint": "",
+   "fallback_endpoint": "",
+   "points": [
+    {
+     "name": "",
+     "lat": 0,
+     "lon": 0
+    }
+   ],
+   "status": "",
+   "note": "",
+   "observed_at": "",
+   "readings": [
+    {
+     "name": "",
+     "label": "",
+     "temp": 0,
+     "feels": 0,
+     "humid": 0,
+     "wind": 0,
+     "sky": "",
+     "new": false
+    }
+   ]
+  }
+ },
+ "transport": {
+  "road": {
+   "source": "",
+   "closed": [
+    {
+     "route": "",
+     "section": "",
+     "dir": "",
+     "reason": "",
+     "note": "",
+     "src": "",
+     "new": false
+    }
+   ],
+   "outlook": "",
+   "local": "",
+   "released": [
+    {
+     "route": "",
+     "section": "",
+     "at": "",
+     "dir": "",
+     "note": "",
+     "src": ""
+    }
+   ]
+  },
+  "rail": {
+   "source": "",
+   "items": [
+    {
+     "line": "",
+     "status": "",
+     "detail": "",
+     "level": "",
+     "src": "",
+     "new": false
+    }
+   ]
+  },
+  "air": {
+   "source": "",
+   "airport": "",
+   "items": [
+    {
+     "carrier": "",
+     "status": "",
+     "detail": "",
+     "level": "",
+     "src": ""
+    }
+   ],
+   "note": "",
+   "airports": [
+    {
+     "name": "",
+     "iata": "",
+     "pref": "",
+     "km": 0,
+     "status": "",
+     "level": "",
+     "detail": "",
+     "role": "",
+     "url": "",
+     "src": ""
+    }
+   ],
+   "airports_note": ""
+  },
+  "ferry": {
+   "note": "",
+   "items": [
+    {
+     "name": "",
+     "url": "",
+     "detail": ""
+    }
+   ]
+  },
+  "recommended_route": {
+   "title": "",
+   "steps": [
+    {
+     "leg": "",
+     "detail": "",
+     "risk": ""
+    }
+   ]
+  }
+ },
+ "emis_note": {
+  "caveat": "",
+  "source_file": ""
+ },
+ "agencies": [
+  {
+   "cat": "",
+   "name": "",
+   "detail": "",
+   "url": ""
+  }
+ ],
+ "special_needs": [
+  {
+   "name": "",
+   "url": "",
+   "why": "",
+   "priority": ""
+  }
+ ],
+ "manual_sources": [
+  {
+   "name": "",
+   "url": "",
+   "auth": "",
+   "auto": "",
+   "paste_hint": "",
+   "status": "",
+   "gemini": ""
+  }
+ ],
+ "sources": [
+  {
+   "t": "",
+   "u": ""
+  }
+ ],
+ "ingest_schema": {
+  "source": "",
+  "observed_at": "",
+  "summary": "",
+  "items": [
+   {
+    "category": "",
+    "name": "",
+    "location": "",
+    "status": "",
+    "detail": "",
+    "updated": "",
+    "confidence": ""
+   }
+  ],
+  "alerts": [
+   ""
+  ],
+  "unknown": [
+   ""
+  ]
+ },
+ "ingest_preamble": "",
+ "map": {
+  "caveat": "",
+  "bounds": {
+   "lat_min": 0,
+   "lat_max": 0,
+   "lon_min": 0,
+   "lon_max": 0
+  },
+  "epicenter": {
+   "lat": 0,
+   "lon": 0,
+   "label": ""
+  },
+  "shindo7": [
+   ""
+  ],
+  "municipalities": [
+   {
+    "name": "",
+    "lat": 0,
+    "lon": 0,
+    "side": "",
+    "ldy": 0
+   }
+  ],
+  "poi": [
+   {
+    "kind": "",
+    "name": "",
+    "lat": 0,
+    "lon": 0,
+    "note": "",
+    "side": "",
+    "ldy": 0
+   }
+  ],
+  "highways": [
+   {
+    "route": "",
+    "closed": false,
+    "nodes": [
+     [
+      ""
+     ]
+    ]
+   }
+  ],
+  "edge_notes": [
+   {
+    "side": "",
+    "text": "",
+    "level": ""
+   }
+  ]
+ },
+ "geo": {
+  "note": "",
+  "center": [
+   0
+  ],
+  "zoom": 0,
+  "poi": [
+   {
+    "kind": "",
+    "name": "",
+    "lat": 0,
+    "lon": 0,
+    "note": "",
+    "addr": ""
+   }
+  ],
+  "airports": [
+   {
+    "name": "",
+    "lat": 0,
+    "lon": 0,
+    "level": ""
+   }
+  ],
+  "closed_roads": [
+   {
+    "route": "",
+    "pts": [
+     [
+      0
+     ]
+    ]
+   }
+  ],
+  "road_note": ""
+ },
+ "hazard": {
+  "source": "",
+  "attribution": "",
+  "layers": [
+   {
+    "key": "",
+    "label": "",
+    "color": "",
+    "max_native": 0,
+    "urls": [
+     ""
+    ],
+    "why": ""
+   }
+  ],
+  "depth_colors": [
+   [
+    [
+     0
+    ]
+   ]
+  ],
+  "training_app": {
+   "path": "",
+   "modules": [
+    ""
+   ],
+   "method": "",
+   "cache": "",
+   "zones": "",
+   "quality_rule": ""
+  }
+ },
+ "sources_def": {
+  "example": {
+   "n": "（出典の表示名）",
+   "u": "https://example.jp/",
+   "t": "（情報の時点）"
+  }
+ },
+ "international": {
+  "gdacs": {
+   "src": "",
+   "event_id": "",
+   "glide": "",
+   "usgs_id": "",
+   "alert": "",
+   "alert_score": 0,
+   "magnitude": "",
+   "depth": "",
+   "epicenter": "",
+   "origin_utc": "",
+   "exposed": "",
+   "max_mmi": "",
+   "url": "",
+   "note": "",
+   "aftershocks": [
+    {
+     "m": "",
+     "utc": "",
+     "jst": "",
+     "alert": "",
+     "id": ""
+    }
+   ],
+   "api": "",
+   "checked_at": ""
+  },
+  "vosocc": {
+   "name": "",
+   "url": "",
+   "auth": "",
+   "public": "",
+   "gated": "",
+   "why": "",
+   "how": ""
+  }
+ },
+ "reception_limits": {
+  "src": "",
+  "note": "",
+  "items": [
+   {
+    "name": "",
+    "status": "",
+    "detail": "",
+    "level": ""
+   }
+  ]
+ },
+ "shelters": {
+  "headline": "",
+  "caveat": "",
+  "stats": [
+   {
+    "k": "",
+    "v": "",
+    "note": "",
+    "src": "",
+    "new": false,
+    "level": ""
+   }
+  ],
+  "items": [
+   {
+    "name": "",
+    "muni": "",
+    "status": "",
+    "level": "",
+    "detail": "",
+    "lat": 0,
+    "lon": 0,
+    "src": ""
+   }
+  ],
+  "medical": [
+   ""
+  ],
+  "links": [
+   {
+    "n": "",
+    "u": "",
+    "w": ""
+   }
+  ],
+  "new": false
+ }
+}
