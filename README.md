@@ -57,15 +57,23 @@ python3 import_emis.py <ファイル>             # 施設データを更新
 
 ## 依存
 
-Python 3.11 / `playwright`（PDF出力）・`pandoc`（Word出力）・`openpyxl`・`python-calamine`（EMISのxlsx読み取り）。
-ビルド時に Leaflet と SheetJS のファイルを読むので、下記を用意してください。
+HTMLを作るだけなら **Python 3.9 以上だけ**で動きます。Leaflet・SheetJS・デジタル庁デザインシステムの
+アセットは `vendor/` に同梱してあるので、npm も追加のダウンロードも要りません。
 
 ```bash
-npm pack leaflet@1.9.4 && tar xzf leaflet-1.9.4.tgz -C /tmp   # → /tmp/package/dist
-npm pack xlsx && tar xzf xlsx-*.tgz -C /tmp                    # → /tmp/package/dist/xlsx.mini.min.js
+python3 build.py            # → disasters/<slug>/out/dmat_board.html
 ```
 
-デザインは[デジタル庁デザインシステム](https://www.digital.go.jp/policies/servicedesign/designsystem)に準拠しています。
+PDF・Word・Excel も出す場合だけ追加で必要です。
+
+```bash
+pip3 install playwright openpyxl python-calamine
+python3 -m playwright install chromium
+brew install pandoc          # macOS。Linux は sudo apt install pandoc
+python3 make_outputs.py
+```
+
+アセットを別の場所に置きたいときは環境変数 `DADS_DIR` / `LEAFLET_DIR` / `XLSX_DIR` で上書きできます。
 
 ## 出典・ライセンス
 

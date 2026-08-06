@@ -8,7 +8,20 @@ from collections import Counter, defaultdict
 
 import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
-DADS = '/root/.claude/skills/dads-design-system/assets'
+# ── 同梱アセットの場所 ──────────────────────────────────────────
+# 1) 環境変数で明示された場所  2) リポジトリ同梱の vendor/  3) Coworkスキルの場所
+# の順に探す。vendor/ に入れてあるので、どこにクローンしても追加の用意なしで動く。
+def _find(env, rel, probe):
+    import os as _os
+    for c in (_os.environ.get(env), _os.path.join(BASE, rel),
+              '/root/.claude/skills/dads-design-system/assets', '/tmp/package/dist'):
+        if c and _os.path.exists(_os.path.join(c, probe)):
+            return c
+    raise SystemExit(
+        f'アセットが見つかりません（{probe}）。環境変数 {env} で場所を指定するか、'
+        f'リポジトリの {rel}/ を復元してください。')
+
+DADS = _find('DADS_DIR', 'vendor/dads', 'global.css')
 REG = json.load(open(f'{BASE}/registry.json', encoding='utf-8'))
 _args = [a for a in sys.argv[1:] if not a.startswith('-')]
 SLUG = _args[0] if _args else REG['active']
@@ -1492,7 +1505,8 @@ def sec_sources():
 {third_party_html()}
 </section>"""
 
-LEAFLET_DIR = '/tmp/package/dist'
+LEAFLET_DIR = _find('LEAFLET_DIR', 'vendor/leaflet', 'leaflet.js')
+XLSX_DIR = _find('XLSX_DIR', 'vendor', 'xlsx.mini.min.js')
 
 # ── 同梱している第三者コードの著作権表示 ────────────────────────────
 # Leaflet と SheetJS を成果物HTMLにインライン化しているため、
@@ -3769,7 +3783,7 @@ def build_html():
     vlab, vcls = (('公開版', 'pub') if PUBLIC else ('関係機関共有版', 'shr') if SHARE else ('内部版｜取扱注意', 'int'))
     tabjs = open(f'{DADS}/components/tab/tab-aria.js', encoding='utf-8').read().replace('export class', 'class')
     lcss, ljs = leaflet_assets()
-    xjs = open('/tmp/package/dist/xlsx.mini.min.js', encoding='utf-8').read()
+    xjs = open(f'{XLSX_DIR}/xlsx.mini.min.js', encoding='utf-8').read()
     return f"""<!DOCTYPE html>
 {third_party_comment()}
 <html lang="ja"><head><meta charset="UTF-8">
