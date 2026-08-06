@@ -8,20 +8,7 @@ from collections import Counter, defaultdict
 
 import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
-# ── 同梱アセットの場所 ──────────────────────────────────────────
-# 1) 環境変数で明示された場所  2) リポジトリ同梱の vendor/  3) Coworkスキルの場所
-# の順に探す。vendor/ に入れてあるので、どこにクローンしても追加の用意なしで動く。
-def _find(env, rel, probe):
-    import os as _os
-    for c in (_os.environ.get(env), _os.path.join(BASE, rel),
-              '/root/.claude/skills/dads-design-system/assets', '/tmp/package/dist'):
-        if c and _os.path.exists(_os.path.join(c, probe)):
-            return c
-    raise SystemExit(
-        f'アセットが見つかりません（{probe}）。環境変数 {env} で場所を指定するか、'
-        f'リポジトリの {rel}/ を復元してください。')
-
-DADS = _find('DADS_DIR', 'vendor/dads', 'global.css')
+DADS = '/root/.claude/skills/dads-design-system/assets'
 REG = json.load(open(f'{BASE}/registry.json', encoding='utf-8'))
 _args = [a for a in sys.argv[1:] if not a.startswith('-')]
 SLUG = _args[0] if _args else REG['active']
@@ -1505,8 +1492,7 @@ def sec_sources():
 {third_party_html()}
 </section>"""
 
-LEAFLET_DIR = _find('LEAFLET_DIR', 'vendor/leaflet', 'leaflet.js')
-XLSX_DIR = _find('XLSX_DIR', 'vendor', 'xlsx.mini.min.js')
+LEAFLET_DIR = '/tmp/package/dist'
 
 # ── 同梱している第三者コードの著作権表示 ────────────────────────────
 # Leaflet と SheetJS を成果物HTMLにインライン化しているため、
@@ -3654,24 +3640,44 @@ def sec_integrated():
            f'<path d="m12 13.4-2.85 2.85-1.4-1.4L10.6 12 7.75 9.15l1.4-1.4L12 10.6l2.85-2.85 1.4 1.4L13.4 12l2.85 2.85-1.4 1.4L12 13.4Z" fill="Canvas"/></svg>'
            f'<span class="dads-notification-banner__heading-text">{newbadge(_g.get("new"))}死者数の集計について</span></h3>'
            f'<div class="dads-notification-banner__body"><p>{esc(_g["text"])} {src_tag(_g.get("src"))}</p></div></div>') if _g else ''
-    road_n = len(D['transport']['road']['closed'])
+    # -- 統合ビューのカードは data.json から組み立てる --
+    # 以前はここに文字列を直書きしていたため、data.json を更新しても統合ビューだけ
+    # 古い値が残り、詳細タブと食い違っていた（第8報で実害）
+    _t = D['transport']
+    road_n = len(_t['road']['closed'])
+    _cl = _t['road']['closed']
+    _road_line = ('/'.join(f'<b>{esc(c["section"])}</b>' for c in _cl[:2])
+                  + (f' ほか{len(_cl)-2}区間' if len(_cl) > 2 else '')) if _cl else '<b>通行止めなし</b>'
+    _rail = (_t.get('rail') or {}).get('items') or []
+    _rail_line = (f'{esc(_rail[0]["line"])} <b>{esc(_rail[0]["status"])}</b>'
+                  if _rail else '鉄道の情報なし')
+    _air = _t.get('air') or {}
+    _air_ng = [x for x in (_air.get('items') or []) if x.get('level') == 'warning']
+    _air_line = (esc(_air.get('airport', '').split('：')[-1][:40])
+                 + (f'/<b>{esc(_air_ng[0]["carrier"])}は{esc(_air_ng[0]["status"])}</b>' if _air_ng else ''))
+    _sg = (D.get('overview') or {}).get('signals') or {}
+
+    def _bul(key, fallback):
+        # data.json の overview.signals[key] があればそれを使う
+        v = _sg.get(key)
+        return v if isinstance(v, list) and v else fallback
+
     sigs = ''.join([
         signal('医療機関（EMIS）', 'error', f'要支援 {len(NEEDS)} 施設', [
             f'支援中 <b>{st_count.get("支援中",0)}</b>／手配済 <b>{st_count.get("手配済",0)}</b>／要手配 <b>{st_count.get("要手配",0)}</b>',
             f'停電 <b>{len(lifeline["停電"])}</b>／断水 <b>{len(lifeline["断水"])}</b> 施設',
             f'医薬品不足 <b>{len(lifeline["医薬品不足"])}</b>／衛生資器材不足 <b>{len(lifeline["衛生資器材不足"])}</b> 施設'], 'p4'),
-        signal('交通', 'warning', f'高速 {road_n} 区間 通行止め', [
-            '九州道 <b>植木IC〜栗野IC</b>（約130km）不通',
-            '九州新幹線 <b>29日始発から全線運休</b>',
-            '熊本空港は滑走路再開／<b>JALは29日11便欠航</b>'], 'p5'),
-        signal('気象', 'error', '29日 最高 34℃ の猛暑', [
-            '避難所・車中泊の<b>熱中症・DVT</b>が需要の中心',
-            '地盤が緩み<b>少雨でも土砂災害</b>のおそれ',
-            '<b>台風13号</b>が来週影響の可能性'], 'p3'),
-        signal('余震', 'error', '最大震度7程度に警戒', [
-            '今後1週間、特に<b>2〜3日</b>が要警戒',
-            '28日20時までに震度1以上 <b>62回</b>',
-            '活動中は<b>隊員自身の安全確保</b>を最優先'], 'p1')])
+        signal('交通', 'warning',
+               f'高速 {road_n} 区間 通行止め' if road_n else '高速の通行止めは解除済み',
+               _bul('transport', [f'高速 {_road_line}', _rail_line, _air_line]), 'p7'),
+        signal('気象', 'error', _sg.get('weather_head') or D['weather'].get('headline', '気象')[:24],
+               _bul('weather', [
+                   '避難所・車中泊の<b>熱中症・DVT</b>が需要の中心',
+                   '地盤が緩み<b>少雨でも土砂災害</b>のおそれ']), 'p3'),
+        signal('余震', 'error', _sg.get('after_head') or '余震に警戒',
+               _bul('aftershock', [
+                   (D['overview'].get('aftershock') or {}).get('text', '気象庁の発表を確認')[:80],
+                   '活動中は<b>隊員自身の安全確保</b>を最優先']), 'p1')])
     top = '' if PUBLIC else table(['状況', '医療機関名', '病床', '主な支障', '更新'],
                 [[chip(*st_chip(r['status'])), f'<strong>{esc(r["name"])}</strong>',
                   f'<span class="nw">{esc(bd(r))}</span>',
@@ -3783,7 +3789,7 @@ def build_html():
     vlab, vcls = (('公開版', 'pub') if PUBLIC else ('関係機関共有版', 'shr') if SHARE else ('内部版｜取扱注意', 'int'))
     tabjs = open(f'{DADS}/components/tab/tab-aria.js', encoding='utf-8').read().replace('export class', 'class')
     lcss, ljs = leaflet_assets()
-    xjs = open(f'{XLSX_DIR}/xlsx.mini.min.js', encoding='utf-8').read()
+    xjs = open('/tmp/package/dist/xlsx.mini.min.js', encoding='utf-8').read()
     return f"""<!DOCTYPE html>
 {third_party_comment()}
 <html lang="ja"><head><meta charset="UTF-8">
